@@ -1,0 +1,39 @@
+id,fileId,ordinal,sourceId,raw,reason
+ledger-4edafa71ce9fd63b7c32d86c98e205daaa4379c4c3799c20b0faa164b0c24911:10351,ledger-4edafa71ce9fd63b7c32d86c98e205daaa4379c4c3799c20b0faa164b0c24911,10351,X-98983238-a876-4b86-bf46-26b85c704731,"X-98983238-a876-4b86-bf46-26b85c704731, ,2025-01-07,3394.87,M120,UPI,INR
+","[
+  {
+    ""origin"": ""string"",
+    ""code"": ""too_small"",
+    ""minimum"": 1,
+    ""inclusive"": true,
+    ""path"": [
+      1
+    ],
+    ""message"": ""Too small: expected string to have >=1 characters""
+  }
+]"
+ledger-4edafa71ce9fd63b7c32d86c98e205daaa4379c4c3799c20b0faa164b0c24911:1430,ledger-4edafa71ce9fd63b7c32d86c98e205daaa4379c4c3799c20b0faa164b0c24911,1430,X-c30dfabb-3078-4e76-8f20-556988c81bdd,"X-c30dfabb-3078-4e76-8f20-556988c81bdd,UPI9VLTGUL74WO,2025-01-07,3394.87,M120,UPI
+",Incorrect column count
+ledger-4edafa71ce9fd63b7c32d86c98e205daaa4379c4c3799c20b0faa164b0c24911:8727,ledger-4edafa71ce9fd63b7c32d86c98e205daaa4379c4c3799c20b0faa164b0c24911,8727,X-55c55a8b-b624-46d0-9f52-db7de9208b60,"X-55c55a8b-b624-46d0-9f52-db7de9208b60,UPI9VLTGUL74WO,31/02/2025,3394.87,M120,UPI,INR
+",Invalid calendar date
+ledger-4edafa71ce9fd63b7c32d86c98e205daaa4379c4c3799c20b0faa164b0c24911:9040,ledger-4edafa71ce9fd63b7c32d86c98e205daaa4379c4c3799c20b0faa164b0c24911,9040,X-5ff7f123-3219-46a3-9acc-3feeaa44da34,"X-5ff7f123-3219-46a3-9acc-3feeaa44da34,UPI9VLTGUL74WO,2025-01-07,oops,M120,UPI,INR
+",Invalid monetary amount
+settlement-3789bb84a264d41e9ca90247ba3d251e1cc0301cd6126a9d54f5526d769c1ef0:13093,settlement-3789bb84a264d41e9ca90247ba3d251e1cc0301cd6126a9d54f5526d769c1ef0,13093,X-a63a86f9-bfee-449f-a739-1c274c30dbf1,"X-a63a86f9-bfee-449f-a739-1c274c30dbf1,UPI9VLTGUL74WO,31/02/2025,3394.53,0.34,NilaPay,M120,INR
+",Invalid calendar date
+settlement-3789bb84a264d41e9ca90247ba3d251e1cc0301cd6126a9d54f5526d769c1ef0:2248,settlement-3789bb84a264d41e9ca90247ba3d251e1cc0301cd6126a9d54f5526d769c1ef0,2248,X-3fae3bfc-6adc-449e-9a0a-6e54126396ba,"X-3fae3bfc-6adc-449e-9a0a-6e54126396ba, ,2025-01-07,3394.53,0.34,NilaPay,M120,INR
+","[
+  {
+    ""origin"": ""string"",
+    ""code"": ""too_small"",
+    ""minimum"": 1,
+    ""inclusive"": true,
+    ""path"": [
+      1
+    ],
+    ""message"": ""Too small: expected string to have >=1 characters""
+  }
+]"
+settlement-3789bb84a264d41e9ca90247ba3d251e1cc0301cd6126a9d54f5526d769c1ef0:3740,settlement-3789bb84a264d41e9ca90247ba3d251e1cc0301cd6126a9d54f5526d769c1ef0,3740,X-e6fd952f-4be4-4ded-8dec-36bb387e4337,"X-e6fd952f-4be4-4ded-8dec-36bb387e4337,UPI9VLTGUL74WO,2025-01-07,3394.53,0.34,NilaPay,M120
+",Incorrect column count
+settlement-3789bb84a264d41e9ca90247ba3d251e1cc0301cd6126a9d54f5526d769c1ef0:6121,settlement-3789bb84a264d41e9ca90247ba3d251e1cc0301cd6126a9d54f5526d769c1ef0,6121,X-d7980aca-5e2e-404c-9fd9-142e0a3e6b8d,"X-d7980aca-5e2e-404c-9fd9-142e0a3e6b8d,UPI9VLTGUL74WO,2025-01-07,oops,0.34,NilaPay,M120,INR
+",Invalid monetary amount

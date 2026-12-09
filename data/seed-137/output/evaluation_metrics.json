@@ -1,0 +1,285 @@
+{
+  "seed": 137,
+  "runId": "e81b5bc958915f8bdba0dd43040866ed1b68ee6defaf4962b511273e3af1cec0",
+  "metrics": [
+    {
+      "type": "MISSING_SETTLEMENT",
+      "tp": 300,
+      "fp": 17,
+      "fn": 0,
+      "precision": 0.9463722397476341,
+      "recall": 1,
+      "f1": 0.9724473257698542
+    },
+    {
+      "type": "DUPLICATE_SETTLEMENT",
+      "tp": 225,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "type": "AMOUNT_MISMATCH",
+      "tp": 300,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "type": "LATE_SETTLEMENT",
+      "tp": 450,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "type": "REFERENCE_MISMATCH",
+      "tp": 305,
+      "fp": 0,
+      "fn": 70,
+      "precision": 1,
+      "recall": 0.8133333333333334,
+      "f1": 0.8970588235294117
+    }
+  ],
+  "falseMatches": 0,
+  "correct": 14630,
+  "missed": 70,
+  "exactPrecision": 1,
+  "secondPassPrecision": 1,
+  "referencePrecision": 1,
+  "ambiguousGroups": 34,
+  "rejection": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1
+  },
+  "performance": {
+    "cpu": "Apple M5",
+    "arch": "arm64",
+    "node": "v24.18.0",
+    "rows": 29933,
+    "exactMs": 49.79545800000051,
+    "fuzzyMs": 12.15904199999932,
+    "totalMs": 3743.244958000001,
+    "platform": "darwin",
+    "comparisons": 520,
+    "ingestionMs": 2273.047583000001,
+    "recordsPerSecond": 7996.537853080571
+  },
+  "incorrect": [],
+  "examples": [
+    {
+      "ledger": "L-4d65d197-6b0c-4650-a93c-e29492bbedae",
+      "expected": "S-b52b4be4-5e5b-4baf-96e4-1c305e9fc719",
+      "predicted": "Abstained",
+      "reference": "UPISY4NYJCMWFA",
+      "observed": "UPISY4NYJCMWFX",
+      "rule": "REFERENCE",
+      "editDistance": 1,
+      "referenceSimilarity": 0.9285714285714286,
+      "dateDifference": 0,
+      "dateSimilarity": 1,
+      "amountDifference": "0",
+      "amountSimilarity": 1,
+      "score": 0.9571428571428572,
+      "explanation": "Amount and date are compatible. Reference compared by normalized edit distance.",
+      "alternatives": [
+        {
+          "id": "S-b52b4be4-5e5b-4baf-96e4-1c305e9fc719",
+          "score": 0.9571428571428572
+        },
+        {
+          "id": "S-b9c55fca-d54c-4e25-99a4-9da3605701be",
+          "score": 0.9571428571428572
+        }
+      ],
+      "cause": "Competing references have insufficient score separation."
+    },
+    {
+      "ledger": "L-1c2523ec-a671-4d5e-82b0-e87185362faa",
+      "expected": "S-b9c55fca-d54c-4e25-99a4-9da3605701be",
+      "predicted": "Abstained",
+      "reference": "UPISY4NYJCMWFB",
+      "observed": "UPISY4NYJCMWFY",
+      "rule": "REFERENCE",
+      "editDistance": 1,
+      "referenceSimilarity": 0.9285714285714286,
+      "dateDifference": 0,
+      "dateSimilarity": 1,
+      "amountDifference": "0",
+      "amountSimilarity": 1,
+      "score": 0.9571428571428572,
+      "explanation": "Amount and date are compatible. Reference compared by normalized edit distance.",
+      "alternatives": [
+        {
+          "id": "S-b52b4be4-5e5b-4baf-96e4-1c305e9fc719",
+          "score": 0.9571428571428572
+        },
+        {
+          "id": "S-b9c55fca-d54c-4e25-99a4-9da3605701be",
+          "score": 0.9571428571428572
+        }
+      ],
+      "cause": "Competing references have insufficient score separation."
+    },
+    {
+      "ledger": "L-45765af4-8e20-4124-93a0-95b36b007d5e",
+      "expected": "S-38d60782-6134-410a-8afb-73cad618318b",
+      "predicted": "Abstained",
+      "reference": "UPIEVW9VJSTVIA",
+      "observed": "UPIEVW9VJSTVIX",
+      "rule": "REFERENCE",
+      "editDistance": 1,
+      "referenceSimilarity": 0.9285714285714286,
+      "dateDifference": 0,
+      "dateSimilarity": 1,
+      "amountDifference": "0",
+      "amountSimilarity": 1,
+      "score": 0.9571428571428572,
+      "explanation": "Amount and date are compatible. Reference compared by normalized edit distance.",
+      "alternatives": [
+        {
+          "id": "S-21c61263-00e6-49f1-bc92-a8de5dd47640",
+          "score": 0.9571428571428572
+        },
+        {
+          "id": "S-38d60782-6134-410a-8afb-73cad618318b",
+          "score": 0.9571428571428572
+        }
+      ],
+      "cause": "Competing references have insufficient score separation."
+    },
+    {
+      "ledger": "L-836bbe6a-0952-4805-9f94-b374ae834012",
+      "expected": "S-21c61263-00e6-49f1-bc92-a8de5dd47640",
+      "predicted": "Abstained",
+      "reference": "UPIEVW9VJSTVIB",
+      "observed": "UPIEVW9VJSTVIY",
+      "rule": "REFERENCE",
+      "editDistance": 1,
+      "referenceSimilarity": 0.9285714285714286,
+      "dateDifference": 0,
+      "dateSimilarity": 1,
+      "amountDifference": "0",
+      "amountSimilarity": 1,
+      "score": 0.9571428571428572,
+      "explanation": "Amount and date are compatible. Reference compared by normalized edit distance.",
+      "alternatives": [
+        {
+          "id": "S-38d60782-6134-410a-8afb-73cad618318b",
+          "score": 0.9571428571428572
+        },
+        {
+          "id": "S-21c61263-00e6-49f1-bc92-a8de5dd47640",
+          "score": 0.9571428571428572
+        }
+      ],
+      "cause": "Competing references have insufficient score separation."
+    },
+    {
+      "ledger": "L-0300c5a7-291f-4e88-b7d1-6cf62ac9d940",
+      "expected": "S-10a180c7-dde9-47fc-a8d8-5e1751db0165",
+      "predicted": "Abstained",
+      "reference": "UPI23W69QKJ48M",
+      "observed": "UPI23W69QK",
+      "rule": "REFERENCE",
+      "editDistance": 4,
+      "referenceSimilarity": 0.7142857142857143,
+      "dateDifference": 0,
+      "dateSimilarity": 1,
+      "amountDifference": "0",
+      "amountSimilarity": 1,
+      "score": 0.8285714285714285,
+      "explanation": "Amount and date are compatible. Reference compared by normalized edit distance.",
+      "alternatives": [],
+      "cause": "Truncation fell below the reference similarity floor and removed the true candidate."
+    },
+    {
+      "ledger": "L-701e940a-8e1b-4761-8e43-c9e5132cbc68",
+      "expected": "S-7b0d389f-99df-448a-bdc5-6cefb23703e4",
+      "predicted": "Abstained",
+      "reference": "UPIYO1L2AIW86A",
+      "observed": "UPIYO1L2AIW86X",
+      "rule": "REFERENCE",
+      "editDistance": 1,
+      "referenceSimilarity": 0.9285714285714286,
+      "dateDifference": 0,
+      "dateSimilarity": 1,
+      "amountDifference": "0",
+      "amountSimilarity": 1,
+      "score": 0.9571428571428572,
+      "explanation": "Amount and date are compatible. Reference compared by normalized edit distance.",
+      "alternatives": [
+        {
+          "id": "S-8db3673a-3403-4dfb-ad64-19e4e0f1376e",
+          "score": 0.9571428571428572
+        },
+        {
+          "id": "S-7b0d389f-99df-448a-bdc5-6cefb23703e4",
+          "score": 0.9571428571428572
+        }
+      ],
+      "cause": "Competing references have insufficient score separation."
+    },
+    {
+      "ledger": "L-4ecab9ae-a866-4e08-8874-eb9c8cf7f1d5",
+      "expected": "S-8db3673a-3403-4dfb-ad64-19e4e0f1376e",
+      "predicted": "Abstained",
+      "reference": "UPIYO1L2AIW86B",
+      "observed": "UPIYO1L2AIW86Y",
+      "rule": "REFERENCE",
+      "editDistance": 1,
+      "referenceSimilarity": 0.9285714285714286,
+      "dateDifference": 0,
+      "dateSimilarity": 1,
+      "amountDifference": "0",
+      "amountSimilarity": 1,
+      "score": 0.9571428571428572,
+      "explanation": "Amount and date are compatible. Reference compared by normalized edit distance.",
+      "alternatives": [
+        {
+          "id": "S-7b0d389f-99df-448a-bdc5-6cefb23703e4",
+          "score": 0.9571428571428572
+        },
+        {
+          "id": "S-8db3673a-3403-4dfb-ad64-19e4e0f1376e",
+          "score": 0.9571428571428572
+        }
+      ],
+      "cause": "Competing references have insufficient score separation."
+    },
+    {
+      "ledger": "L-684cca61-2252-470d-b7c8-95798c16f59c",
+      "expected": "S-466e0d3f-1794-4221-8a17-39ad0763751f",
+      "predicted": "Abstained",
+      "reference": "UPIBJ081Q2YWVP",
+      "observed": "UPIBJ081Q2Y",
+      "rule": "REFERENCE",
+      "editDistance": 3,
+      "referenceSimilarity": 0.7857142857142857,
+      "dateDifference": 0,
+      "dateSimilarity": 1,
+      "amountDifference": "0",
+      "amountSimilarity": 1,
+      "score": 0.8714285714285713,
+      "explanation": "Amount and date are compatible. Reference compared by normalized edit distance.",
+      "alternatives": [
+        {
+          "id": "S-466e0d3f-1794-4221-8a17-39ad0763751f",
+          "score": 0.8714285714285713
+        }
+      ],
+      "cause": "The unique candidate did not meet the weighted score or edit-distance threshold."
+    }
+  ]
+}

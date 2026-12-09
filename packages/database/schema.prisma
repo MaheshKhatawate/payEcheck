@@ -1,0 +1,156 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model InputFile {
+  id String @id
+  digest String
+  kind String
+  path String
+  staging StagingRow[]
+  ledgers LedgerTransaction[]
+  settlements SettlementTransaction[]
+  rejects RejectedRow[]
+  ledgerRuns ReconciliationRun[] @relation("ledgerFile")
+  settlementRuns ReconciliationRun[] @relation("settlementFile")
+  @@unique([digest,kind])
+}
+model ReconciliationRun {
+  id String @id
+  ledgerFileId String
+  settlementFileId String
+  ledgerFile InputFile @relation("ledgerFile",fields:[ledgerFileId],references:[id])
+  settlementFile InputFile @relation("settlementFile",fields:[settlementFileId],references:[id])
+  cutoff String
+  config Json
+  createdAt DateTime @default(now())
+  attempts RunAttempt[]
+  matches MatchResult[]
+  candidates MatchCandidate[]
+  exceptions ReconciliationException[]
+  reports DailyReport[]
+  performance Json?
+}
+model RunAttempt {
+  id String @id @default(uuid())
+  runId String
+  run ReconciliationRun @relation(fields:[runId],references:[id])
+  status String @default("QUEUED")
+  progress Int @default(0)
+  verify Boolean @default(false)
+  createdAt DateTime @default(now())
+  finishedAt DateTime?
+  error String?
+  verification Json?
+  @@index([runId,createdAt])
+}
+model StagingRow {
+  fileId String
+  file InputFile @relation(fields:[fileId],references:[id])
+  ordinal Int
+  raw String
+  status String
+  reason String?
+  @@id([fileId,ordinal])
+}
+model LedgerTransaction {
+  id String @id
+  fileId String
+  file InputFile @relation(fields:[fileId],references:[id])
+  ordinal Int
+  sourceId String
+  ref String
+  date String
+  amount BigInt
+  merchant String
+  currency String
+  method String
+  matches MatchResult[]
+  @@unique([fileId,ordinal])
+  @@unique([fileId,sourceId])
+  @@index([fileId,date])
+}
+model SettlementTransaction {
+  id String @id
+  fileId String
+  file InputFile @relation(fields:[fileId],references:[id])
+  ordinal Int
+  sourceId String
+  ref String
+  date String
+  amount BigInt
+  net BigInt
+  fee BigInt
+  merchant String
+  currency String
+  provider String
+  matches MatchResult[]
+  @@unique([fileId,ordinal])
+  @@unique([fileId,sourceId])
+  @@index([fileId,date])
+}
+model RejectedRow {
+  id String @id
+  fileId String
+  file InputFile @relation(fields:[fileId],references:[id])
+  ordinal Int
+  sourceId String
+  raw String
+  reason String
+  @@unique([fileId,ordinal])
+}
+model MatchResult {
+  id String @id
+  runId String
+  run ReconciliationRun @relation(fields:[runId],references:[id])
+  ledgerId String
+  ledger LedgerTransaction @relation(fields:[ledgerId],references:[id])
+  settlementId String
+  settlement SettlementTransaction @relation(fields:[settlementId],references:[id])
+  method String
+  detail Json
+  @@unique([runId,ledgerId])
+  @@unique([runId,settlementId])
+}
+model MatchCandidate {
+  id String @id
+  runId String
+  run ReconciliationRun @relation(fields:[runId],references:[id])
+  ledgerId String
+  settlementId String
+  detail Json
+  @@index([runId,ledgerId])
+}
+model ReconciliationException {
+  id String @id
+  runId String
+  run ReconciliationRun @relation(fields:[runId],references:[id])
+  type String
+  ledgerId String?
+  settlementId String?
+  rejectedId String?
+  groupId String?
+  date String?
+  status String @default("OPEN")
+  history ExceptionHistory[]
+  @@index([runId,type,status])
+}
+model ExceptionHistory {
+  id String @id @default(uuid())
+  exceptionId String
+  exception ReconciliationException @relation(fields:[exceptionId],references:[id])
+  at DateTime @default(now())
+  actor String
+  reason String
+  notes String
+}
+model DailyReport {
+  runId String
+  run ReconciliationRun @relation(fields:[runId],references:[id])
+  date String
+  metrics Json
+  @@id([runId,date])
+}

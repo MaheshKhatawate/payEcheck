@@ -1,0 +1,19 @@
+{
+  "runId": "e81b5bc958915f8bdba0dd43040866ed1b68ee6defaf4962b511273e3af1cec0",
+  "seed": 137,
+  "database": "PostgreSQL 18.4 (Debian 18.4-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "ledgerBytes": 1283864,
+  "settlementBytes": 1451710,
+  "admissionToCompletionMs": 4187,
+  "cpu": "Apple M5",
+  "arch": "arm64",
+  "node": "v24.18.0",
+  "rows": 29933,
+  "exactMs": 49.79545800000051,
+  "fuzzyMs": 12.15904199999932,
+  "totalMs": 3743.244958000001,
+  "platform": "darwin",
+  "comparisons": 520,
+  "ingestionMs": 2273.047583000001,
+  "recordsPerSecond": 7996.537853080571
+}

@@ -1,0 +1,20 @@
+{
+  "seed": 42,
+  "count": 15000,
+  "days": 30,
+  "start": "2025-01-01",
+  "rates": [
+    2,
+    1.5,
+    2,
+    3,
+    2.5
+  ],
+  "cutoff": "2025-01-31",
+  "ledgerRows": 15004,
+  "settlementRows": 14929,
+  "hashes": {
+    "ledger": "18820aaeff26913536f9ecf98451ca4e16fadd3dac1e57c0448e48064043ae88",
+    "settlement": "b36731cdd6a4b4d8f08ab719ace004af0432202d2c0aecc8d44dba35138bd0e7"
+  }
+}
