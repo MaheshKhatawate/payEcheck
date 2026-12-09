@@ -36,19 +36,27 @@ Compose runs PostgreSQL 17, a one-shot migration, an API, an independent worker 
 ## Architecture
 
 ```mermaid
-flowchart LR
-  UI[React workbench] --> API[Express API]
-  API -->|One transaction| PG[(PostgreSQL and pg-boss)]
-  API --> Files[Content-addressed CSV files]
-  PG --> Worker[Background worker]
-  Files --> Worker
-  Worker --> Staging[Stage and normalize]
-  Staging --> Match[Exact and fuzzy passes]
-  Match --> PG
-  PG --> Reports[Daily reports and cash movement]
-  Truth[Generator answer key] --> Eval[Independent evaluator]
-  PG --> Eval
-  Eval --> Metrics[Metrics and failure examples]
+flowchart TB
+  web["React analyst workbench"] <-->|HTTP| api["Express API"]
+  api -->|Store uploaded or demo CSVs| files[("Immutable input files")]
+  api -->|Create run attempt and enqueue atomically| queue[("pg-boss queue in PostgreSQL")]
+
+  subgraph worker["Reconciliation worker"]
+    ingest["Stream CSVs, stage rows and validate"]
+    match["Match collections to settlements"]
+    classify["Classify exceptions and calculate daily totals"]
+    ingest --> match --> classify
+  end
+  queue -->|Deliver job| ingest
+  files -->|Ledger and settlement CSVs| ingest
+  ingest -->|Accepted and rejected rows| db[("PostgreSQL reconciliation tables")]
+  classify -->|Commit matches, exceptions and reports| db
+  api <-->|Queries and analyst resolutions| db
+  db -->|Export persisted results| reports["Daily reports and cash movement files"]
+
+  db -->|Predicted associations and exceptions| evaluate["Independent evaluation CLI"]
+  truth["Synthetic generator answer key"] --> evaluate
+  evaluate --> metrics["Accuracy metrics and fuzzy failure analysis"]
 ```
 
 | Directory | Responsibility |
