@@ -44,8 +44,8 @@ export function Evaluation() {
               ]}
             />
           </section>
-          <div className="panel">
-            <h2>Association performance</h2>
+          <details className="panel">
+            <summary>Association performance and timing</summary>
             <Fields
               values={{
                 exactPrecision: pct(d.exactPrecision),
@@ -55,7 +55,7 @@ export function Evaluation() {
                 candidateComparisons: d.performance.comparisons,
               }}
             />
-          </div>
+          </details>
           <section className="panel">
             <h2>Incorrect associations</h2>
             {d.incorrect.length ? (

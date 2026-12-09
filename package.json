@@ -10,7 +10,9 @@
     "verify:rerun": "node --import tsx scripts/cli.ts verify",
     "evaluate": "node --import tsx scripts/evaluate.ts",
     "demo": "node --import tsx scripts/demo.ts",
-    "dev": "concurrently -k \"npm:api\" \"npm:worker\" \"npm:web\"",
+    "dev": "concurrently -k \"npm:dev:api\" \"npm:dev:worker\" \"npm:web\"",
+    "dev:api": "node --watch --import tsx apps/api/index.ts",
+    "dev:worker": "node --watch --import tsx apps/worker/index.ts",
     "api": "node --import tsx apps/api/index.ts",
     "worker": "node --import tsx apps/worker/index.ts",
     "web": "vite apps/web",
@@ -25,6 +27,7 @@
   },
   "dependencies": {
     "@faker-js/faker": "10.6.0",
+    "@fontsource-variable/geist": "5.3.1",
     "@prisma/client": "6.19.0",
     "@radix-ui/react-slot": "1.2.3",
     "@tanstack/react-query": "5.90.5",

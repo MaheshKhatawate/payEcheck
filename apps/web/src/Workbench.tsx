@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { X } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button, Fields, money, pretty, Table, type Row } from "./ui";
@@ -14,8 +15,17 @@ const allTypes = [
   "INVALID_RECORD",
 ];
 export function Browse({ exception }: { exception: boolean }) {
-  const [kind, setKind] = useState("ledger"),
-    [f, setF] = useState<Record<string, string>>({}),
+  const [search] = useSearchParams();
+  const [kind, setKind] = useState(
+      search.get("kind") === "settlements" ? "settlements" : "ledger",
+    ),
+    [f, setF] = useState<Record<string, string>>(() =>
+      Object.fromEntries(
+        ["from", "to"]
+          .filter((k) => search.has(k))
+          .map((k) => [k, search.get(k)!]),
+      ),
+    ),
     [page, setPage] = useState(1),
     [picked, pick] = useState<Row | null>(null);
   const change = (k: string, v: string) => {
@@ -63,8 +73,9 @@ export function Browse({ exception }: { exception: boolean }) {
         {!exception && (
           <div className="tabs">
             {["ledger", "settlements", "matches"].map((k) => (
-              <button
-                className={kind === k ? "selected" : ""}
+              <Button
+                aria-pressed={kind === k}
+                variant={kind === k ? "default" : "outline"}
                 key={k}
                 onClick={() => {
                   setKind(k);
@@ -72,7 +83,7 @@ export function Browse({ exception }: { exception: boolean }) {
                 }}
               >
                 {pretty(k)}
-              </button>
+              </Button>
             ))}
           </div>
         )}
@@ -114,11 +125,18 @@ export function Browse({ exception }: { exception: boolean }) {
                   />
                 </label>
               ))}
-              {selectFilter("sort", "Sort by", ["date", "ref", "amount"])}
-              {selectFilter("direction", "Order", ["asc", "desc"])}
             </>
           )}
         </div>
+        {!exception && (
+          <details className="sort-controls">
+            <summary>Sort records</summary>
+            <div className="filters">
+              {selectFilter("sort", "Sort by", ["date", "ref", "amount"])}
+              {selectFilter("direction", "Order", ["asc", "desc"])}
+            </div>
+          </details>
+        )}
         <State q={q} />
         {q.data && (
           <>
@@ -204,9 +222,14 @@ function Drawer({
   }, []);
   return (
     <dialog ref={ref} onCancel={close}>
-      <button className="close" aria-label="Close details" onClick={close}>
+      <Button
+        variant="outline"
+        className="close"
+        aria-label="Close details"
+        onClick={close}
+      >
         <X size={20} />
-      </button>
+      </Button>
       {children}
     </dialog>
   );

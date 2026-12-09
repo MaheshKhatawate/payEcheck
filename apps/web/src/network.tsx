@@ -9,9 +9,10 @@ export async function api(path: string, opts?: RequestInit) {
 export const client = new QueryClient({
   defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } },
 });
-export const useData = (path: string, poll = false) =>
+export const useData = (path: string, poll = false, enabled = true) =>
   useQuery({
     queryKey: [path],
+    enabled,
     queryFn: () => api(path),
     refetchInterval: poll ? 2000 : false,
   });

@@ -1,3 +1,4 @@
+import { checkpoint } from "../shared/progress";
 import { db, batches, log } from "./client";
 import { ingest } from "./ingest";
 import { inputs, snapshot, exportResults, asEvents } from "./results";
@@ -30,11 +31,11 @@ export async function processAttempt(id: string, failAfterIngest = false) {
           where: { id },
           data: { progress: n, status: "PROCESSING", error: null },
         });
-      await progress(5);
+      await progress(checkpoint.ledger);
       await ingest(run.ledgerFile);
-      await progress(25);
+      await progress(checkpoint.settlement);
       await ingest(run.settlementFile);
-      await progress(55);
+      await progress(checkpoint.matching);
       if (failAfterIngest) throw Error("Simulated interruption after staging");
       const ingestionMs = performance.now() - started,
         src = await inputs(run);
@@ -47,7 +48,7 @@ export async function processAttempt(id: string, failAfterIngest = false) {
       for (const r of src.rejected)
         computed.events.push({ type: "INVALID_RECORD", rejectedId: r.id });
       const stable = (...parts: unknown[]) => hash(json([runId, ...parts]));
-      await progress(75);
+      await progress(checkpoint.saving);
       await db.$transaction(
         async (tx) => {
           for (const b of batches(computed.matches))
@@ -169,6 +170,7 @@ export async function processAttempt(id: string, failAfterIngest = false) {
           },
         },
       });
+      await progress(checkpoint.exporting);
       await exportResults(runId, join(data, "runs", runId));
       const after = before ? await snapshot(runId) : null,
         verification = before

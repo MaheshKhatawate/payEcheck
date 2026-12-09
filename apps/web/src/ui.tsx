@@ -1,40 +1,11 @@
 import * as React from "react";
-import { Slot } from "@radix-ui/react-slot";
-import { cva, type VariantProps } from "class-variance-authority";
-import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
 import {
   flexRender,
   getCoreRowModel,
   useReactTable,
   type ColumnDef,
 } from "@tanstack/react-table";
-const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 font-medium transition-colors disabled:opacity-50",
-  {
-    variants: {
-      variant: {
-        default: "bg-emerald-900 text-white hover:bg-emerald-800",
-        outline: "border bg-white hover:bg-slate-50",
-      },
-    },
-    defaultVariants: { variant: "default" },
-  },
-);
-export const Button = React.forwardRef<
-  HTMLButtonElement,
-  React.ButtonHTMLAttributes<HTMLButtonElement> &
-    VariantProps<typeof buttonVariants> & { asChild?: boolean }
->(({ asChild, variant, className, ...props }, ref) => {
-  const Comp = asChild ? Slot : "button";
-  return (
-    <Comp
-      ref={ref}
-      className={twMerge(clsx(buttonVariants({ variant }), className))}
-      {...props}
-    />
-  );
-});
+export { Button } from "./components/ui/button";
 export type Row = Record<string, any>;
 export const pretty = (s: string) =>
   s

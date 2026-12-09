@@ -78,13 +78,21 @@ const key = (t: Tx, rule: Rule) =>
 export function reconcile(
   ledgers: Tx[],
   settlements: Tx[],
-  cutoff: string,
+  cutoff: string | null,
   config = settings.parse({}),
 ) {
   const started = performance.now(),
     matches: (Edge & { method: string })[] = [],
     candidates: Edge[] = [],
     events: Event[] = [];
+  // An upload without an explicit horizon observes only dates present in accepted rows.
+  let observedThrough = cutoff;
+  if (observedThrough === null) {
+    for (const rows of [ledgers, settlements])
+      for (const row of rows)
+        if (observedThrough === null || row.date > observedThrough)
+          observedThrough = row.date;
+  }
   const usedL = new Set<string>(),
     usedS = new Set<string>(),
     ls = new Map(ledgers.map((l) => [l.id, l])),
@@ -224,7 +232,11 @@ export function reconcile(
         events.push({ type, ledgerId: l.id, settlementId: s.id, date: l.date });
   }
   for (const l of ledgers)
-    if (!usedL.has(l.id) && plusDay(l.date, config.tolerance) <= cutoff)
+    if (
+      !usedL.has(l.id) &&
+      observedThrough !== null &&
+      plusDay(l.date, config.tolerance) <= observedThrough
+    )
       events.push({ type: "MISSING_SETTLEMENT", ledgerId: l.id, date: l.date });
   for (const s of settlements)
     if (!usedS.has(s.id))

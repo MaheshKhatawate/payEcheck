@@ -38,7 +38,7 @@ it("recovers after staging, consumes the durable job, preserves resolution throu
   );
   try {
     await startQueue();
-    const a = await submit(l, s, "2025-01-02");
+    const a = await submit(l, s, null);
     await expect(processAttempt(a.id, true)).rejects.toThrow(
       "Simulated interruption",
     );
@@ -72,8 +72,8 @@ it("recovers after staging, consumes the durable job, preserves resolution throu
     expect(before.counts.history).toBe(1);
     await processAttempt(a.id);
     expect(await snapshot(a.runId)).toEqual(before);
-    expect((await submit(l, s, "2025-01-02")).id).toBe(a.id);
-    const v = await submit(l, s, "2025-01-02", true),
+    expect((await submit(l, s, null)).id).toBe(a.id);
+    const v = await submit(l, s, null, true),
       done = await waitFor(v.id);
     expect(done.verification).toMatchObject({
       pass: true,

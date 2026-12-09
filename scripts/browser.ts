@@ -8,8 +8,10 @@ const browser = await chromium.launch({
 });
 try {
   const page = await browser.newPage({
-    viewport: { width: 1440, height: 1000 },
+    baseURL: process.env.WEB_URL ?? "http://127.0.0.1:5173",
+    viewport: { width: 1470, height: 740 },
   });
+  page.setDefaultTimeout(12000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("response", (r) => {
@@ -18,6 +20,21 @@ try {
   });
   await page.goto(process.env.WEB_URL ?? "http://127.0.0.1:5173");
   await page.getByRole("heading", { name: "Daily collections" }).waitFor();
+  assert(
+    await page.evaluate(
+      async () =>
+        (await document.fonts.load('500 14px "Geist Variable"')).length > 0,
+    ),
+  );
+  const ledgerButton = page.getByRole("button", {
+    name: "Ledger",
+    exact: true,
+  });
+  assert.equal(
+    await ledgerButton.evaluate((el) => getComputedStyle(el).backgroundColor),
+    "rgb(23, 23, 23)",
+  );
+  assert.equal((await page.request.get("/logo.svg")).status(), 200);
   await page.getByRole("link", { name: "Evaluation", exact: true }).click();
   await page
     .getByRole("heading", { name: "Detection by exception type" })
@@ -26,6 +43,35 @@ try {
     .getByRole("navigation")
     .getByRole("link", { name: "Reconciliation runs" })
     .click();
+  const demoId = await page.getByLabel("Active run").inputValue();
+  const before = await (
+    await page.request.get("/api/reconciliation/runs/" + demoId)
+  ).json();
+  const ledgerStage = page
+    .locator('.pipeline-stages li[data-state="active"]')
+    .filter({ hasText: "Read ledger" });
+  const startedStage = ledgerStage.waitFor({ timeout: 15000 });
+  const started = page.waitForResponse(
+    (r) =>
+      r.url().endsWith("/api/reconciliation/runs") &&
+      r.request().method() === "POST",
+  );
+  await page.getByRole("button", { name: "Start reconciliation" }).click();
+  const attempt = await (await started).json();
+  await startedStage;
+  assert.equal(attempt.runId, demoId);
+  assert.notEqual(attempt.id, before.attempts[0].id);
+  await page
+    .getByText("Attempt " + attempt.id.slice(0, 8), { exact: false })
+    .waitFor();
+  await page
+    .locator(".runstatus")
+    .getByText("COMPLETED")
+    .waitFor({ timeout: 60000 });
+  assert.equal(
+    await page.locator('.pipeline-stages li[data-state="done"]').count(),
+    6,
+  );
   await page.getByLabel("Data source").selectOption("upload");
   const ref = randomUUID();
   for (const [name, rows] of [
@@ -47,7 +93,7 @@ try {
       buffer: Buffer.from(csv(rows as unknown as string[][])),
     });
   }
-  await page.getByLabel("Observation cutoff").fill("2025-01-02");
+  assert.equal(await page.locator('input[name="cutoff"]').count(), 0);
   const response = page.waitForResponse(
     (r) =>
       r.url().endsWith("/api/reconciliation/runs") &&
@@ -60,7 +106,18 @@ try {
     .locator(".runstatus")
     .getByText("COMPLETED")
     .waitFor({ timeout: 60000 });
-  await page.getByRole("link", { name: "Transactions", exact: true }).click();
+  await page.getByRole("link", { name: "Dashboard", exact: true }).click();
+  await page.getByLabel("Period", { exact: true }).selectOption("day");
+  await page.getByLabel("Expected ledger date").selectOption("2025-01-01");
+  await page.getByText("₹100.00", { exact: true }).first().waitFor();
+  await page.getByRole("button", { name: "Settlement", exact: true }).click();
+  await page.getByLabel("Actual settlement date").selectOption("2025-01-02");
+  await page.getByText("₹95.00", { exact: true }).first().waitFor();
+  await page.getByRole("link", { name: "View settlement records" }).click();
+  assert.equal(
+    await page.getByLabel("From", { exact: true }).inputValue(),
+    "2025-01-02",
+  );
   await page.getByText(ref.toUpperCase(), { exact: true }).first().click();
   await page.getByRole("heading", { name: "Transaction details" }).waitFor();
   await page.getByRole("button", { name: "Close details" }).click();

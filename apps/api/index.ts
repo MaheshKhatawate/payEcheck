@@ -53,8 +53,8 @@ router.post("/reconciliation/runs", upload, async (req, res) => {
     settlement = filePath("settlement"),
     cutoff = body.cutoff;
   if (files && Object.keys(files).length) {
-    if (!files.ledger || !files.settlement || !cutoff)
-      throw httpError(400, "Both CSVs and the observation cutoff are required");
+    if (!files.ledger || !files.settlement)
+      throw httpError(400, "Both ledger and settlement CSVs are required");
     const store = async (f: Express.Multer.File) => {
       const p = join(data, "uploads", hash(f.buffer) + ".csv");
       await save(p, f.buffer);
@@ -67,16 +67,27 @@ router.post("/reconciliation/runs", upload, async (req, res) => {
   } else
     cutoff ??= (await readJson(join(data, "evaluation/dataset_manifest.json")))
       .cutoff;
-  if (!cutoff || !/^\d{4}-\d{2}-\d{2}$/.test(cutoff))
-    throw httpError(400, "Invalid cutoff");
-  try {
-    day(cutoff);
-  } catch {
-    throw httpError(400, "Invalid calendar cutoff");
+  if (cutoff !== undefined) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(cutoff))
+      throw httpError(400, "Invalid cutoff");
+    try {
+      day(cutoff);
+    } catch {
+      throw httpError(400, "Invalid calendar cutoff");
+    }
   }
   res
     .status(202)
-    .json(await submit(ledger, settlement, cutoff, false, body.config));
+    .json(
+      await submit(
+        ledger,
+        settlement,
+        cutoff ?? null,
+        false,
+        body.config,
+        !files || Object.keys(files).length === 0,
+      ),
+    );
 });
 router.get("/reconciliation/runs", async (_req, res) => {
   const rows = await db.reconciliationRun.findMany({
@@ -93,6 +104,26 @@ router.get("/reconciliation/runs", async (_req, res) => {
   }
   res.json(rows.map((r) => ({ ...r, demo: r.id === demoId })));
 });
+router.get(
+  "/reconciliation/runs/:id/attempts/:attemptId/progress",
+  async (req, res) => {
+    res.json(
+      await db.runAttempt.findFirstOrThrow({
+        where: { id: req.params.attemptId, runId: req.params.id },
+        select: {
+          id: true,
+          runId: true,
+          status: true,
+          progress: true,
+          createdAt: true,
+          finishedAt: true,
+          error: true,
+          verify: true,
+        },
+      }),
+    );
+  },
+);
 router.get(
   ["/reconciliation/runs/:id", "/reconciliation/runs/:id/progress"],
   async (req, res) =>

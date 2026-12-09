@@ -15,11 +15,12 @@ export async function startQueue() {
 export async function submit(
   ledgerPath: string,
   settlementPath: string,
-  cutoff: string,
+  cutoff: string | null = null,
   verify = false,
   options: unknown = {},
+  restartCompleted = false,
 ) {
-  cutoff = day(cutoff);
+  if (cutoff !== null) cutoff = day(cutoff);
   const config = settings.parse(options);
   const [l, s] = await Promise.all([
     register(ledgerPath, "ledger"),
@@ -48,7 +49,7 @@ export async function submit(
     if (
       last &&
       last.status !== "FAILED" &&
-      (!verify || last.status !== "COMPLETED")
+      ((!verify && !restartCompleted) || last.status !== "COMPLETED")
     )
       return last;
     if (verify && !last)

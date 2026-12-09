@@ -12,7 +12,6 @@ import {
   Database,
   CircleAlert,
   FlaskConical,
-  Layers3,
   LayoutDashboard,
   Workflow,
 } from "lucide-react";
@@ -22,6 +21,7 @@ import { Dashboard } from "./Dashboard";
 import { Runs } from "./Runs";
 import { Browse } from "./Workbench";
 import { Evaluation } from "./Evaluation";
+import "@fontsource-variable/geist/wght.css";
 import "./style.css";
 const pages = [
   ["/", "Dashboard", LayoutDashboard],
@@ -55,11 +55,10 @@ function App() {
         <aside>
           <div className="brand">
             <span>
-              <Layers3 size={24} />
+              <img src="/logo.svg" alt="" width="24" height="24" />
             </span>
             payEcheck
           </div>
-          <div className="navtitle">Workspace</div>
           <nav>
             {pages.map(([p, label, Icon]) => (
               <NavLink key={p} to={p} end>
@@ -70,15 +69,13 @@ function App() {
           </nav>
           <div className="analyst">
             <b>DA</b>
-            <div>
-              Demo Analyst<small>Reconciliation workspace</small>
-            </div>
+            <div>Demo Analyst</div>
           </div>
         </aside>
         <main>
           <header>
             <span>
-              Workspace <i>/</i> <strong>{title}</strong>
+              <strong>{title}</strong>
             </span>
             <label>
               Active run{" "}
@@ -88,7 +85,8 @@ function App() {
                 </option>
                 {choices.map((r) => (
                   <option key={r.id} value={r.id}>
-                    {r.id.slice(0, 8)} · {r.cutoff}
+                    {r.id.slice(0, 8)} ·{" "}
+                    {r.cutoff ?? new Date(r.createdAt).toLocaleDateString()}
                   </option>
                 ))}
               </select>
@@ -97,7 +95,7 @@ function App() {
           <article>
             <State q={runs} />
             <Routes>
-              <Route path="/" element={<Dashboard runs={choices} />} />
+              <Route path="/" element={<Dashboard key={id} runs={choices} />} />
               <Route
                 path="/runs"
                 element={<Runs runs={choices} select={select} />}

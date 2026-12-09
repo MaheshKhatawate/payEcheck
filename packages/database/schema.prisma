@@ -24,7 +24,7 @@ model ReconciliationRun {
   settlementFileId String
   ledgerFile InputFile @relation("ledgerFile",fields:[ledgerFileId],references:[id])
   settlementFile InputFile @relation("settlementFile",fields:[settlementFileId],references:[id])
-  cutoff String
+  cutoff String?
   config Json
   createdAt DateTime @default(now())
   attempts RunAttempt[]
