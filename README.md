@@ -3,6 +3,7 @@
 payEcheck compares a merchant’s expected collections with provider settlements. It adds fees back to the net receipt before matching, flags discrepancies, and lets an analyst inspect the evidence and record a resolution.
 
 ## Demo Video
+https://github.com/user-attachments/assets/ee4f2f61-3474-4bc1-a83c-4a8342808621
 
 ## Quick start
 
