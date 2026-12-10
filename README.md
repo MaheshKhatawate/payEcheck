@@ -7,30 +7,26 @@ https://github.com/user-attachments/assets/ee4f2f61-3474-4bc1-a83c-4a8342808621
 
 ## Quick start
 
-Install Node.js 24 with npm and Python 3. The project installs PostgreSQL 17 through npm and keeps its database in `.local/native-postgres/`. Run the commands below from the repository root.
+Use Node.js 24, npm, Python 3, and a running PostgreSQL server. The API, worker and web app run locally. For the existing `my-postgres` container, the app connects through its published port at `127.0.0.1:5432`.
 
-**Terminal 1 · Start the database**
+On a fresh checkout, run these commands from the repository root:
 
 ```sh
 npm ci
 cp -n .env.example .env
-npm run db:start
 ```
 
-If you already have a checkout with an older `.env`, set its `DATABASE_URL` to the value in `.env.example` first. The native setup uses port 55434 and starts with a fresh database. Leave this terminal open once it prints “payEcheck database ready”.
-
-**Terminal 2 · Load the demo and open the app**
+Set `DATABASE_URL` in `.env` to your PostgreSQL credentials and the dedicated `payecheck` database. URL-encode special characters in the password. Then initialize and load the demo once:
 
 ```sh
 npx prisma generate
 npm run db:migrate
 npm run demo
-npm run dev
 ```
 
-Open [the dashboard](http://localhost:5173). The demo generates and reconciles two datasets, scores the results, and verifies a rerun. For later sessions, just run `npm run db:start` in one terminal and `npm run dev` in another. Stop each with Ctrl+C.
+For everyday use, keep PostgreSQL running, start the app with `npm run dev`, and open [the dashboard](http://localhost:5173). Ctrl+C stops the app. The demo command generates and reconciles two datasets, scores the results, and verifies a rerun.
 
-To check the installation, run `npm test` while the migrated database is running. Run `npm run build` to check the production build.
+Run `npm run build` to check the production build. To run the integration tests, point `DATABASE_URL` at a dedicated migrated test database before running `npm test`.
 
 ## Submission files
 
@@ -93,11 +89,13 @@ For an interactive run, start the API, worker and frontend together with `npm ru
 
 ## Reset the database
 
-Stop the app and the database with Ctrl+C in their terminals. From the repository root, move the native database directory to a backup and start a fresh database:
+Stop the payEcheck app and workers. Back up the dedicated `payecheck` database first. Resetting it deletes its reconciliation runs, resolutions, and job history.
 
-```sh
-mv .local/native-postgres ".local/native-postgres-backup-$(date +%Y%m%d-%H%M%S)"
-npm run db:start
+In a PostgreSQL client connected to the maintenance database `postgres` on the same server, run each statement separately using a role that owns the database and can create databases:
+
+```sql
+DROP DATABASE payecheck;
+CREATE DATABASE payecheck;
 ```
 
-In a second terminal, run `npm run db:migrate`, `npm run demo`, and `npm run dev`. Previous runs, investigations, resolutions and queue history stay in the backup. The demo regenerates the sample exports on disk.
+Using the database owner's credentials in `.env`, run `npm run db:migrate`, `npm run demo`, and `npm run dev` from the project root. The PostgreSQL server stays running throughout.

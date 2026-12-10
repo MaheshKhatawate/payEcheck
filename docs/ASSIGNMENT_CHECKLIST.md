@@ -6,7 +6,7 @@ Section numbers refer to the supplied project.md. The delivered product and arch
 |---|---|---|
 | 1 | Reconcile expected and actual payments and classify eight exceptions | `packages/core/matcher.ts`, `packages/database/pipeline.ts`, `data/output/exceptions.csv` |
 | 2 | Generated data, pipeline, web app and complete submission | `data/input`, `data/evaluation`, `data/output`, `apps`, root ZIP |
-| 3 | Finalized application and infrastructure stack, locked dependencies | `package.json`, `package-lock.json`, `scripts/local-db.ts` |
+| 3 | Finalized application and infrastructure stack, locked dependencies | `package.json`, `package-lock.json` |
 | 4 | Modular core, API, independent worker, isolated evaluator | `packages/core`, `apps/api`, `apps/worker`, `scripts/evaluate.ts` |
 | 5 | Repository layout and shared definitions | README directory map, `packages/shared/io.ts` |
 | 6 | CLI generation, seed, counts, dates, fees, independent IDs, error injection, malformed and hard cases | `scripts/generate.ts`, both inputs, `data/evaluation/answer_key.json`, `dataset_manifest.json` |
@@ -21,7 +21,7 @@ Section numbers refer to the supplied project.md. The delivered product and arch
 | 15 | Two-seed event and pair evaluation, duplicates, false matches, rejection accuracy and failure analysis | `scripts/evaluate.ts`, `data/output/evaluation_metrics.{json,csv,md}`, `false_matches.csv`, `fuzzy_failure_analysis.md`, corresponding `data/seed-137/output` files |
 | 16 | Unit, PostgreSQL, queue, partial failure, duplicate delivery, real rerun, audit and UI tests | `tests/core.test.ts`, `tests/integration.test.ts`, `scripts/browser.ts`, `scripts/demo.ts` |
 | 17 | Indexed lookups, batched writes, measured duration and throughput, environment | `matcher.ts`, `ingest.ts`, `data/output/benchmark.json`, seed-137 benchmark |
-| 18 | Native PostgreSQL and local app execution, health checks, persistence and commands | `scripts/local-db.ts`, `.env.example`, npm scripts, README startup sections |
+| 18 | Existing PostgreSQL server and local app execution, health checks, persistence and commands | `.env.example`, npm scripts, README startup sections |
 | 19 | Architecture, measured results, technical discussion, walkthrough, limitations and checklist | README and the three documents in `docs` |
 | 20–21 | Execution and acceptance evidence | Two evaluation directories, rerun JSON, 33 passing Vitest cases, successful strict TypeScript and Vite build, local Chrome investigation |
 | 22 | Reproducible deliverable package | `scripts/package.py`, `npm run package`, `payEcheck_Submission.zip` |
