@@ -4,9 +4,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parents[1]
 top = [
-    ".dockerignore", ".env.example", ".gitignore", ".prettierignore",
-    "components.json", "Dockerfile", "README.md", "project.md", "docker-compose.yml",
-    "output/pdf/payEcheck-matching-notes.pdf",
+    ".env.example", ".gitignore", ".prettierignore",
+    "components.json", "README.md",
     "package.json", "package-lock.json", "tsconfig.json", "vitest.config.ts",
 ]
 directories = ["apps", "packages", "scripts", "tests", "docs"]

@@ -7,23 +7,30 @@ https://github.com/user-attachments/assets/ee4f2f61-3474-4bc1-a83c-4a8342808621
 
 ## Quick start
 
-**With Docker Compose** — run these commands from the repository root. The demo loads two synthetic datasets, reconciles them, scores the results, and verifies a rerun.
+Install Node.js 24 with npm and Python 3. The project installs PostgreSQL 17 through npm and keeps its database in `.local/native-postgres/`. Run the commands below from the repository root.
 
-```sh
-docker compose build migrate
-docker compose up -d
-docker compose exec api npm run demo
-```
-
-For a fresh local checkout, use Node 24, npm and Python 3. Start PostgreSQL and create the dedicated database once with `docker exec my-postgres createdb -U postgres payecheck` if it does not already exist. Copy `.env.example` to `.env` and set `DATABASE_URL` to the connection string for that database. Then run:
+**Terminal 1 · Start the database**
 
 ```sh
 npm ci
+cp -n .env.example .env
+npm run db:start
+```
+
+If you already have a checkout with an older `.env`, set its `DATABASE_URL` to the value in `.env.example` first. The native setup uses port 55434 and starts with a fresh database. Leave this terminal open once it prints “payEcheck database ready”.
+
+**Terminal 2 · Load the demo and open the app**
+
+```sh
 npx prisma generate
 npm run db:migrate
 npm run demo
 npm run dev
 ```
+
+Open [the dashboard](http://localhost:5173). The demo generates and reconciles two datasets, scores the results, and verifies a rerun. For later sessions, just run `npm run db:start` in one terminal and `npm run dev` in another. Stop each with Ctrl+C.
+
+To check the installation, run `npm test` while the migrated database is running. Run `npm run build` to check the production build.
 
 ## Submission files
 
@@ -35,7 +42,7 @@ npm run dev
 | Workbench | [React application](apps/web/src/main.tsx), [exception investigation and resolution](apps/web/src/Workbench.tsx), [API](apps/api/index.ts) |
 | Answer key | [Seed 42](data/evaluation/answer_key.json), [seed 137](data/seed-137/evaluation/answer_key.json). Each key lists the true payment pairs, injected errors, duplicate groups and invalid rows. |
 | Sample daily report | [CSV](data/output/daily_reconciliation_report.csv), [JSON](data/output/daily_reconciliation_report.json), [report calculations](packages/core/report.ts) |
-| One-page write-up | [Matching decisions, errors, rerun safety and next improvement (PDF)](output/pdf/payEcheck-matching-notes.pdf) |
+| One-page write-up | [Matching decisions, errors, rerun safety and next improvement (PDF)](https://github.com/MaheshKhatawate/payEcheck/blob/51f9fb2a65cd7020d1eb81b6b92a6ed27d3783ac/output/pdf/payEcheck-matching-notes.pdf) |
 
 ## Precision and recall
 
@@ -73,7 +80,7 @@ The daily export stores integer paise. The amounts above are rupees. Shortfall s
 
 ## Run each pipeline step separately
 
-After the database migration, run these commands in order from the repository root. For Compose, prefix each command with `docker compose exec api`.
+After the database migration, run these commands in order from the repository root.
 
 | Step | Command | Result |
 |---|---|---|
@@ -86,24 +93,11 @@ For an interactive run, start the API, worker and frontend together with `npm ru
 
 ## Reset the database
 
-**A reset deletes runs, investigations, resolutions and queue history in the selected payEcheck database.** Back up any work you need first. The input and exported files on disk survive these commands.
-
-**Compose database and volume**
+Stop the app and the database with Ctrl+C in their terminals. From the repository root, move the native database directory to a backup and start a fresh database:
 
 ```sh
-docker compose down --volumes
-docker compose up --build -d
-docker compose exec api npm run demo
+mv .local/native-postgres ".local/native-postgres-backup-$(date +%Y%m%d-%H%M%S)"
+npm run db:start
 ```
 
-**Dedicated `payecheck` database in `my-postgres`**
-
-Stop `npm run dev` and any other payEcheck workers or database clients. Verify that the local `DATABASE_URL` points to the `payecheck` database in this container. Then run:
-
-```sh
-docker exec my-postgres dropdb -U postgres payecheck
-docker exec my-postgres createdb -U postgres payecheck
-npm run db:migrate
-npm run demo
-npm run dev
-```
+In a second terminal, run `npm run db:migrate`, `npm run demo`, and `npm run dev`. Previous runs, investigations, resolutions and queue history stay in the backup. The demo regenerates the sample exports on disk.

@@ -68,13 +68,13 @@
     "arch": "arm64",
     "node": "v24.18.0",
     "rows": 29933,
-    "exactMs": 53.59058299999924,
-    "fuzzyMs": 13.47500000000036,
-    "totalMs": 2271.019082999999,
+    "exactMs": 56.44887500000004,
+    "fuzzyMs": 9.378208000000086,
+    "totalMs": 1596.45925,
     "platform": "darwin",
     "comparisons": 520,
-    "ingestionMs": 1372.957249999999,
-    "recordsPerSecond": 13180.42645439101
+    "ingestionMs": 950.1004579999999,
+    "recordsPerSecond": 18749.61731719742
   },
   "incorrect": [],
   "examples": [

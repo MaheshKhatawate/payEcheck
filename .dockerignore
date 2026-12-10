@@ -1,9 +1,0 @@
-node_modules
-.git
-.local
-.env
-data/store
-data/runs
-apps/web/dist
-*.zip
-data/uploads

@@ -42,12 +42,12 @@
     "arch": "arm64",
     "node": "v24.18.0",
     "rows": 29933,
-    "exactMs": 49.79545800000051,
-    "fuzzyMs": 12.15904199999932,
-    "totalMs": 3743.244958000001,
+    "exactMs": 53.80395900000076,
+    "fuzzyMs": 12.30479099999866,
+    "totalMs": 2127.288167000001,
     "platform": "darwin",
     "comparisons": 520,
-    "ingestionMs": 2273.047583000001,
-    "recordsPerSecond": 7996.537853080571
+    "ingestionMs": 1334.921042,
+    "recordsPerSecond": 14070.9662491156
   }
 }
