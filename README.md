@@ -2,6 +2,8 @@
 
 payEcheck compares a merchant’s expected collections with provider settlements. It adds fees back to the net receipt before matching, flags discrepancies, and lets an analyst inspect the evidence and record a resolution.
 
+## Demo Video
+
 ## Quick start
 
 **With Docker Compose** — run these commands from the repository root. The demo loads two synthetic datasets, reconciles them, scores the results, and verifies a rerun.
@@ -11,10 +13,6 @@ docker compose build migrate
 docker compose up -d
 docker compose exec api npm run demo
 ```
-
-Open [the workbench](http://localhost:5173). Select **Dashboard → Ledger** for expected collections or **Settlement** for cash by receipt date. Open **Exceptions** and select an amount mismatch to compare the expected payment, gross receipt, net receipt and fee.
-
-**With the existing `my-postgres` container** — on the configured checkout, run `docker start my-postgres`, then `npm run dev`. Choose either the Compose stack or this local setup when using the default ports.
 
 For a fresh local checkout, use Node 24, npm and Python 3. Start PostgreSQL and create the dedicated database once with `docker exec my-postgres createdb -U postgres payecheck` if it does not already exist. Copy `.env.example` to `.env` and set `DATABASE_URL` to the connection string for that database. Then run:
 
